@@ -8,7 +8,7 @@ import android.widget.Toast;
 
 public class MainActivity extends Activity {
     private static final String ATBS_URL =
-        "https://script.google.com/macros/s/AKfycbzbPGMzxco4S462QzGTn9qs5mHJ8irwDOvSN8hKhTqzW50K3Pqjjo-3CVUDI3A7aP5H/exec";
+        "https://kokolaymaung03-cyber.github.io/atbs-learning/";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
