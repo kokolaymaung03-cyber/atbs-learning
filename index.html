@@ -1,41 +1,69 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#123d2b">
-<meta name="description" content="ATBS Learning — Asian Theological Bible Seminary">
-<link rel="manifest" href="./manifest.json">
-<link rel="icon" href="./icon.svg" type="image/svg+xml">
-<title>ATBS Learning</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123d2b"><meta name="description" content="ATBS Learning — Asian Theological Bible Seminary">
+<link rel="manifest" href="./manifest.json"><link rel="icon" href="./icon.svg" type="image/svg+xml">
+<title>ATBS LEARNING</title>
 <style>
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%;font-family:Arial,sans-serif;background:#f4f6f4;color:#123d2b}
-body{min-height:100vh;display:flex;flex-direction:column}
-header{background:#123d2b;color:#fff;padding:20px 16px;text-align:center;font-size:23px;font-weight:700;letter-spacing:.5px}
-main{width:min(92%,480px);margin:auto;text-align:center;padding:34px 20px;background:#fff;border-radius:14px;box-shadow:0 5px 24px #00000012}
-h1{font-size:22px;margin:0 0 8px}
-p{color:#53645b;line-height:1.55}
-a{display:block;margin:24px auto 8px;padding:16px 20px;max-width:320px;background:#123d2b;color:#fff;text-decoration:none;border-radius:9px;font-weight:700}
-a:focus,a:hover{background:#1d6044}
-small{display:block;margin-top:22px;color:#68756e}
-footer{text-align:center;padding:18px;color:#68756e;font-size:12px}
-</style>
-</head>
-<body>
-<header>ATBS LEARNING</header>
-<main>
-<h1>ASIAN THEOLOGICAL BIBLE SEMINARY</h1>
-<p>Student &amp; Administrator Learning Portal</p>
-<p>Press the button below to open the student login system.</p>
-<a href="https://script.google.com/macros/s/AKfycbyxAS0uTEGxKaVBdUeA0u6CBNCZMJgcIxrSxZBvO7W_je7gjCl00CS9fmPmFbr-4hP7/exec">OPEN ATBS LEARNING</a>
-<small>For students and administrators</small>
-</main>
-<footer>© 2026 ASIAN THEOLOGICAL BIBLE SEMINARY</footer>
+:root{--g:#123d2b;--gold:#c8a64b;--bg:#f3f6f3;--ink:#1d2923}*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--g);color:#fff;padding:22px 5%;border-bottom:4px solid var(--gold)}
+header h1{margin:0;font-size:25px;letter-spacing:1px}header p{margin:7px 0 0;color:#e7dfc8;font-size:13px}
+main{max-width:1100px;margin:25px auto;padding:0 15px}.panel{background:#fff;border-radius:12px;padding:20px;margin:14px 0;box-shadow:0 2px 12px #17271c12}
+h2{margin:0 0 16px;color:var(--g)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:15px}
+input,textarea,select{width:100%;padding:12px;margin:6px 0 12px;border:1px solid #cbd5ce;border-radius:7px;font:inherit}
+button{border:0;border-radius:7px;padding:11px 16px;background:var(--g);color:#fff;font-weight:bold;cursor:pointer;margin:3px}
+button.alt{background:#e8eee9;color:var(--g)}label{font-size:13px;font-weight:bold}
+.hidden{display:none!important}.notice{padding:11px;border-radius:7px;margin:12px 0;background:#edf5ee;color:#245b35}.err{background:#fff0ef;color:#922d2d}
+.tabs{display:flex;gap:5px;flex-wrap:wrap}.item{border:1px solid #e0e7e1;border-radius:9px;padding:14px;margin:10px 0;overflow-wrap:anywhere}
+.muted{color:#65736a;font-size:13px}.tag{font-size:12px;color:#5d6d63}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
+footer{text-align:center;color:#66736b;padding:25px;font-size:12px}
+</style></head><body>
+<header><h1>ATBS LEARNING</h1><p>ASIAN THEOLOGICAL BIBLE SEMINARY</p></header>
+<main><div id="notice" class="notice hidden"></div>
+<section id="auth" class="panel"><div class="two">
+<div><h2>Student & Administrator Login</h2><label>Email</label><input id="le" type="email" autocomplete="username"><label>Password</label><input id="lp" type="password" autocomplete="current-password"><button id="login">Login</button></div>
+<div><h2>Student Registration</h2><label>Full Name</label><input id="rn"><label>Email</label><input id="re" type="email"><label>Program</label><select id="rp"><option>B.Th</option><option>M.Div</option><option>Social Work</option><option>Master</option><option>DSW</option></select><label>Password (minimum 6 characters)</label><input id="rpass" type="password" autocomplete="new-password"><button id="register">Create Student Account</button></div>
+</div></section>
+<section id="portal" class="hidden"><div class="panel" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><h2 id="welcome" style="margin:0 0 5px">Dashboard</h2><div id="who" class="muted"></div></div><button id="logout" class="alt">Logout</button></div>
+<nav class="tabs"><button class="alt" data-tab="courses">Courses & Lessons</button><button class="alt" data-tab="exams">Examinations</button><button class="alt" data-tab="results">Results</button><button class="alt" data-tab="library">Digital Library</button><button class="alt" data-tab="news">Announcements</button><button id="adminBtn" class="hidden" data-tab="admin">Administration</button></nav>
+<section id="view-courses" class="panel"><h2>Courses & Lessons</h2><div id="courses"></div><h2 style="margin-top:24px">Lessons</h2><div id="lessons"></div></section>
+<section id="view-exams" class="panel hidden"><h2>Examinations</h2><div id="exams"></div><p class="muted">Examination question delivery and marking will be added in the next release.</p></section>
+<section id="view-results" class="panel hidden"><h2>Results</h2><div id="results"></div></section>
+<section id="view-library" class="panel hidden"><h2>Digital Library</h2><div id="library"></div></section>
+<section id="view-news" class="panel hidden"><h2>Announcements</h2><div id="news"></div></section>
+<section id="view-admin" class="panel hidden"><h2>Administration</h2><p class="muted">Admin-only content management</p><div class="grid">
+<div class="item"><h3>Add Course</h3><input id="ct" placeholder="Course title"><select id="cd"><option>Theology</option><option>Social Work</option></select><textarea id="cdesc" placeholder="Description"></textarea><button id="saveCourse">Save Course</button></div>
+<div class="item"><h3>Add Lesson</h3><input id="lc" placeholder="Course document ID"><input id="lt" placeholder="Lesson title"><textarea id="lcontent" placeholder="Lesson content"></textarea><input id="lurl" placeholder="PDF / video URL"><button id="saveLesson">Save Lesson</button></div>
+<div class="item"><h3>Publish Announcement</h3><input id="nt" placeholder="Title"><textarea id="nm" placeholder="Message"></textarea><button id="saveNews">Publish</button></div>
+<div class="item"><h3>Add Library Resource</h3><input id="rt" placeholder="Resource title"><input id="rc" placeholder="Category"><input id="ru" placeholder="Public resource URL"><textarea id="rd" placeholder="Description"></textarea><button id="saveResource">Save Resource</button></div>
+<div class="item"><h3>Add Examination</h3><input id="et" placeholder="Examination title"><input id="ec" placeholder="Course document ID"><input id="em" type="number" placeholder="Total marks"><button id="saveExam">Save Examination</button></div>
+</div><h3>Student Accounts</h3><div id="students"></div></section>
+</section></main><footer>© 2026 Asian Theological Bible Seminary · ATBS LEARNING</footer>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(() => {}));
-}
-</script>
-</body>
-</html>
+const firebaseConfig={apiKey:"AIzaSyCQCFmRRXUM_IjU13NDqCRm16FamLpWwSU",authDomain:"atbs-learning.firebaseapp.com",projectId:"atbs-learning",storageBucket:"atbs-learning.firebasestorage.app",messagingSenderId:"595833614528",appId:"1:595833614528:web:a121bd291d2fed415d7d25",measurementId:"G-70FLXLKTR7"};
+firebase.initializeApp(firebaseConfig);const auth=firebase.auth(),db=firebase.firestore();const $=id=>document.getElementById(id);
+let user=null,profile=null;
+function msg(t,bad=false){let n=$('notice');n.textContent=t;n.className='notice'+(bad?' err':'');n.classList.remove('hidden');window.scrollTo(0,0)}
+function safe(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function show(id){document.querySelectorAll('[id^="view-"]').forEach(x=>x.classList.add('hidden'));$('view-'+id).classList.remove('hidden')}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>show(b.dataset.tab));
+$('login').onclick=async()=>{try{await auth.signInWithEmailAndPassword($('le').value.trim(),$('lp').value)}catch(e){msg(e.message,true)}};
+$('register').onclick=async()=>{try{let name=$('rn').value.trim(),email=$('re').value.trim(),program=$('rp').value,pw=$('rpass').value;if(!name||!email||pw.length<6)throw Error('Name, email and password (minimum 6 characters) are required.');let c=await auth.createUserWithEmailAndPassword(email,pw);await db.collection('users').doc(c.user.uid).set({name,email,program,role:'student',createdAt:firebase.firestore.FieldValue.serverTimestamp()});msg('Student account created.')}catch(e){msg(e.message,true)}};
+$('logout').onclick=()=>auth.signOut();
+async function list(col){let s=await db.collection(col).get();return s.docs.map(d=>({id:d.id,...d.data()}))}
+function render(id,arr){$(id).innerHTML=arr.length?arr.map(x=>'<div class="item"><b>'+safe(x.title||x.name||'')+'</b><div class="tag">'+safe(x.department||x.category||'')+'</div><p>'+safe(x.description||x.message||x.content||'')+'</p>'+(x.fileURL?'<p><a target="_blank" rel="noopener" href="'+safe(x.fileURL)+'">Open lesson file</a></p>':'')+(x.url?'<p><a target="_blank" rel="noopener" href="'+safe(x.url)+'">Open resource</a></p>':'')+'<div class="muted">ID: '+safe(x.id)+'</div></div>').join(''):'<p class="muted">No records available.</p>'}
+async function refresh(){let [c,l,e,n,r]=await Promise.all([list('courses'),list('lessons'),list('exams'),list('announcements'),list('library')]);render('courses',c.filter(x=>x.active!==false));render('lessons',l.filter(x=>x.active!==false));render('exams',e.filter(x=>x.active!==false));render('news',n);render('library',r.filter(x=>x.active!==false));
+let rr;if(profile.role==='admin')rr=await list('results');else{let q=await db.collection('results').where('studentId','==',user.uid).get();rr=q.docs.map(d=>d.data())} $('results').innerHTML=rr.length?rr.map(x=>'<div class="item">Score: <b>'+safe(x.score)+' / '+safe(x.total)+'</b><p>'+safe(x.remarks||'')+'</p></div>').join(''):'<p class="muted">No results available.</p>';
+if(profile.role==='admin'){let us=await list('users');$('students').innerHTML=us.map(x=>'<div class="item">'+safe(x.name)+' · '+safe(x.email)+' · '+safe(x.program)+' · '+safe(x.role)+'</div>').join('')}}
+async function add(col,data){if(!data.title)throw Error('Please enter a title.');await db.collection(col).add({...data,createdAt:firebase.firestore.FieldValue.serverTimestamp(),active:true});msg('Saved successfully.');await refresh()}
+$('saveCourse').onclick=()=>add('courses',{title:$('ct').value.trim(),department:$('cd').value,description:$('cdesc').value.trim()}).catch(e=>msg(e.message,true));
+$('saveLesson').onclick=()=>add('lessons',{courseId:$('lc').value.trim(),title:$('lt').value.trim(),content:$('lcontent').value.trim(),fileURL:$('lurl').value.trim()}).catch(e=>msg(e.message,true));
+$('saveNews').onclick=()=>add('announcements',{title:$('nt').value.trim(),message:$('nm').value.trim()}).catch(e=>msg(e.message,true));
+$('saveResource').onclick=()=>add('library',{title:$('rt').value.trim(),category:$('rc').value.trim(),url:$('ru').value.trim(),description:$('rd').value.trim()}).catch(e=>msg(e.message,true));
+$('saveExam').onclick=()=>add('exams',{title:$('et').value.trim(),courseId:$('ec').value.trim(),totalMarks:Number($('em').value||100)}).catch(e=>msg(e.message,true));
+auth.onAuthStateChanged(async u=>{user=u;if(!u){$('auth').classList.remove('hidden');$('portal').classList.add('hidden');return}try{let s=await db.collection('users').doc(u.uid).get();if(!s.exists)throw Error('Account profile not found. Contact ATBS administrator.');profile=s.data();$('auth').classList.add('hidden');$('portal').classList.remove('hidden');$('welcome').textContent='Welcome, '+(profile.name||u.email);$('who').textContent=(profile.program||'')+' · '+profile.role+' · '+u.email;$('adminBtn').classList.toggle('hidden',profile.role!=='admin');await refresh()}catch(e){msg(e.message,true)}});
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
+</script></body></html>
